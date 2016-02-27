@@ -1,10 +1,10 @@
 ## mysqlのメモ
 #### 外部キーが邪魔で削除なりimportなりできないとき。
 終わったら1に戻しておく   
-** SET FOREIGN_KEY_CHECKS=0; **  
-** SET FOREIGN_KEY_CHECKS=1; **
+ SET FOREIGN_KEY_CHECKS=0;   
+ SET FOREIGN_KEY_CHECKS=1;
 #### テーブル一覧のデータサイズ取得
-**
+
 select
     table_name,
     table_comment,
@@ -16,43 +16,43 @@ select
 from INFORMATION_SCHEMA.TABLES
 where table_schema = 'データベース名'
 order by total_size_MB desc, data_size_MB desc, index_size_MB desc, table_name
- **
+
 #### 外部キーの確認
-** select * from information_schema.TABLE_CONSTRAINTS     where CONSTRAINT_TYPE = 'FOREIGN KEY'; **
+ select  from information_schema.TABLE_CONSTRAINTS     where CONSTRAINT_TYPE = 'FOREIGN KEY';
 
 #### 起動とか停止とか
-**
+
 mysql.server (re)start  
 mysql.server stop  
 ・shutdown  
 mysqladmin -u root -p shutdown
-**
+
 
 #### テーブルのカラムとかの確認
-** show columns from table; **
+ show columns from table;
 
 #### .sqlのインポート
-** source /path/ **
+ source /path/
 
 #### userのログインetc  
-** mysql -u jsman -p siken  
+ mysql -u jsman -p siken  
 show tables;  
 desc users;  
-select * from table_name;  
+select  from table_name;  
 drop table tables_name(s);  
 ・database一覧
 show databases;  
 ・table内全削除
 delete from siekn.city  
 (sikenデータベースのcityテーブル)
- **
+
 
  #### csvのインポート
- ** load data infile "~/Desktop/tutorial/prefectures.csv" into table city fields terminated by "," ignore 1 lines;
- **
+  load data infile "~/hoge/fuga.csv" into table city fields terminated by "," ignore 1 lines;
+
 
  ####  テーブル作成
- **
+
  create table users (
  id int not null auto_increment primary key,
  name varchar(255),
@@ -64,7 +64,7 @@ delete from siekn.city
  created datetime,
  key score (score)
  );  
-  **
+
 
 ##### Options
 /num
@@ -82,17 +82,17 @@ delete from siekn.city
 -data
 -datatime
 
-*それ以外
+それ以外
 -enum
 
-*入力を必須にさせたい
+入力を必須にさせたい
 - id int not null
-*デフォルト値を設定
+デフォルト値を設定
 - sex enum('male', 'female') default 'male'
-*自動連番
+自動連番
 -id int not null aut_increment
 
-*索引
+索引
 - 主キー(レコードを特定するid)
 id int primary key
 - キー
@@ -101,3 +101,7 @@ key score (score)
 id int unique
 
 insert into users (name, email, password, score, memo, created) values ('matu', 'hoge@gmail.com', 'misp', 500, '成績普通', '2016-02-16');
+
+#### load localができないとき  
+mysql --local-infile=1 -uroot -p
+でログインしてload local ~~を実行
