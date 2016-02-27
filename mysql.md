@@ -14,9 +14,8 @@ select
     round(data_length/1024/1024) as data_size_MB, -- データサイズ
     round(index_length/1024/1024) as index_size_MB -- インデックスサイズ
 from INFORMATION_SCHEMA.TABLES
-where table_schema = 'データベース名'
+where table_schema = 'siken'
 order by total_size_MB desc, data_size_MB desc, index_size_MB desc, table_name
-
 #### 外部キーの確認
  select  from information_schema.TABLE_CONSTRAINTS     where CONSTRAINT_TYPE = 'FOREIGN KEY';
 
@@ -105,3 +104,8 @@ insert into users (name, email, password, score, memo, created) values ('matu', 
 #### load localができないとき  
 mysql --local-infile=1 -uroot -p
 でログインしてload local ~~を実行
+
+#### なんかcsvのインポートパスあってるのにできないんだけど？  
+
+localとかもうごかないとき  
+* csvファイルをホームディレクトリに移動してみる(cd ~)
