@@ -109,3 +109,7 @@ mysql --local-infile=1 -uroot -p
 
 localとかもうごかないとき  
 * csvファイルをホームディレクトリに移動してみる(cd ~)
+
+#### なんかdatetime incorrect とかおこわれる。  
+mysql > set sql_mode=NO_ENGINE_SUBSTITUTION;  
+でロード
