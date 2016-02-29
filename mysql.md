@@ -113,3 +113,6 @@ localとかもうごかないとき
 #### なんかdatetime incorrect とかおこわれる。  
 mysql > set sql_mode=NO_ENGINE_SUBSTITUTION;  
 でロード
+
+#### ユーザ一覧  
+select Host, User, Password from mysql.user;
