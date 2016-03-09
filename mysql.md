@@ -1,4 +1,6 @@
 ## mysqlのメモ
+## なんかmy.cnfないんだけど？
+仕方ないので、諦める。それかつくる。
 #### 外部キーが邪魔で削除なりimportなりできないとき。
 終わったら1に戻しておく   
  SET FOREIGN_KEY_CHECKS=0;   
@@ -46,11 +48,14 @@ delete from siekn.city
 (sikenデータベースのcityテーブル)
 
 
- #### csvのインポート
+#### csvのインポート
   load data infile "~/hoge/fuga.csv" into table city fields terminated by "," ignore 1 lines;
 
+  - csvを上書きimport  
+  load data local infile "~/booksample2.csv" replace into table indexs fields terminated by ",";
 
- ####  テーブル作成
+
+####  テーブル作成
 
  create table users (
  id int not null auto_increment primary key,
@@ -116,3 +121,10 @@ mysql > set sql_mode=NO_ENGINE_SUBSTITUTION;
 
 #### ユーザ一覧  
 select Host, User, Password from mysql.user;
+
+### カラムの追加
+indexsテーブルのIDカラムのあとにtitleカラムのテキスト型を挿入  
+alter table indexs add title text after ID;
+
+### 文字列検索  
+[詳しくここ](http://www.dbonline.jp/mysql/select/index7.html)
