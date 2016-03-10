@@ -1,1 +1,2 @@
-Welcome to the peta-memo wiki!
+Welcome to the peta-memo wiki!  
+wikiにいろいろ置いてます。
